@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Server Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <h1>⚡ Server Health Dashboard</h1>
+
+    <div class="container">
+
+        <!-- FORM -->
+        <div class="card">
+            <h2>Add Server</h2>
+            <form method="POST">
+                <input type="text" name="id" placeholder="Server ID" required>
+
+                <select name="status">
+                    <option value="UP">UP</option>
+                    <option value="DOWN">DOWN</option>
+                </select>
+
+                <input type="number" name="cpu" placeholder="CPU %" required>
+                <input type="number" name="latency" placeholder="Latency (ms)" required>
+
+                <button type="submit">Add Server</button>
+            </form>
+            <a href="/clear"><button class="danger">Clear All</button></a>
+        </div>
+
+        <!-- BEST -->
+        <div class="card highlight">
+            <h2>🏆 Best Server</h2>
+            {% if best %}
+            <p><b>{{ best.id }}</b></p>
+            <p>CPU: {{ best.cpu }}%</p>
+            <p>Latency: {{ best.latency }}ms</p>
+            {% else %}
+            <p>No healthy servers</p>
+            {% endif %}
+        </div>
+
+        <!-- LIST -->
+        <div class="card">
+            <h2>All Servers</h2>
+            {% for s in servers %}
+            <div class="server">
+                <span>{{ s.id }}</span>
+                <span class="{{ s.status }}">{{ s.status }}</span>
+                <span>{{ s.cpu }}%</span>
+                <span>{{ s.latency }}ms</span>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</body>
+
+</html>
